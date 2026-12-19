@@ -14,7 +14,7 @@ class PlayerManager(private val context: Context) {
     fun createPlayer(url: String, playerView: PlayerView): ExoPlayer {
         val player = ExoPlayer.Builder(context).build()
         val mediaSource = RtspMediaSource.Factory()
-            .setForceUseTcp(true) // Force TCP for stability
+            .setForceUseRtpTcp(true) // Force TCP for stability
             .createMediaSource(MediaItem.fromUri(url))
 
         player.setMediaSource(mediaSource)
